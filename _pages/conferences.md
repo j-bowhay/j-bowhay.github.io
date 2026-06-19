@@ -9,6 +9,7 @@ I have attended.
 
 ## 2026
 
+- Sum4Products Study Group with Industry, University of Birmingham, Birmingham
 - [Solving partial differential equations with Firedrake](https://www.firedrakeproject.org/tutorial_mar_26.html),
   University of Oxford, Oxford
 

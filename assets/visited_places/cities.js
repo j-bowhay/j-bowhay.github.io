@@ -9,4 +9,5 @@ CITIES = [
   { name: "Vrije Universiteit Amsterdam", latitude: 52.333889, longitude: 4.865, radius: 4, fillKey: "city" },
   { name: "University of Bath", latitude: 51.38, longitude: -2.33, radius: 4, fillKey: "city" },
   { name: "University of Birmingham", latitude: 52.450556, longitude: -1.930556, radius: 4, fillKey: "city" },
+  { name: "University of Exeter", latitude: 50.736111, longitude: -3.535, radius: 4, fillKey: "city" },
 ];

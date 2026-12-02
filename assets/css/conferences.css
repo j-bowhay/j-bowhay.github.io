@@ -1,0 +1,70 @@
+.conference-timeline {
+  margin-block-start: 2rem;
+}
+
+.conference-timeline__year {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  column-gap: 2rem;
+}
+
+.conference-timeline__year h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.conference-timeline__events {
+  margin: 0;
+  padding: 0 0 2.5rem 1.75rem;
+  border-inline-start: 2px solid var(--global-divider-color);
+  list-style: none;
+}
+
+.conference-timeline__events li {
+  position: relative;
+  padding-block-end: 1.5rem;
+}
+
+.conference-timeline__events li::before {
+  position: absolute;
+  inset-block-start: 0.4rem;
+  inset-inline-start: calc(-1.75rem - 0.4375rem);
+  box-sizing: border-box;
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 2px solid var(--global-theme-color);
+  border-radius: 50%;
+  background: var(--global-bg-color);
+  content: "";
+}
+
+.conference-timeline__events h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.conference-timeline__events p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.conference-timeline__events li:last-child,
+.conference-timeline__year:last-child .conference-timeline__events {
+  padding-block-end: 0;
+}
+
+@media (max-width: 575.98px) {
+  .conference-timeline__year {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.75rem;
+  }
+
+  .conference-timeline__events {
+    margin-inline-start: 0.5rem;
+    padding-block-end: 2rem;
+  }
+}

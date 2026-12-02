@@ -22,7 +22,8 @@ do not restore old bundled copies. Personal pages, posts, news, bibliographies,
 data, images, PDFs, and the visited-places map remain site-owned.
 
 The intentional `assets/css/main.scss` override imports the current theme styles
-and keeps the Nunito font. It also prevents the v1.2 Bootstrap compatibility
+and keeps the Nunito font, with blue accents for light and dark themes.
+It also prevents the v1.2 Bootstrap compatibility
 layer from hiding expanded navigation. Its reviewed upstream version is recorded in
 `.al-folio-overrides.yml`.
 

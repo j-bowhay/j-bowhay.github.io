@@ -20,6 +20,18 @@
 @use "teachings";
 @use "typograms";
 
+:root {
+  --global-theme-color: #{variables.$blue-color};
+  --global-hover-color: #{variables.$blue-color-dark};
+  --global-code-bg-color: #{rgba(variables.$blue-color, 0.05)};
+}
+
+html[data-theme="dark"] {
+  --global-theme-color: #58a6ff;
+  --global-hover-color: #79b8ff;
+  --global-hover-text-color: #{variables.$grey-color-dark};
+}
+
 body {
   font-family: "Nunito", sans-serif;
   font-optical-sizing: auto;

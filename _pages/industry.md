@@ -7,6 +7,16 @@ title: Mathematics in Industry
 I am interested in using maths to solve problems that arise in industry and have worked
 with a wide range of companies, both individually and as part of a team:
 
+- [IEG Group](https://www.ieg4.com/) - IEG was interested in understanding how graph
+  theory can be used to detect errors in floor plans. We developed a set of algorithms
+  to detect a range of commonly occurring errors.
+
+<div class="row">
+    <div class="col-sm mt-3 mt-md-0">
+        {% include figure.liquid loading="eager" path="assets/img/ieg.png" class="img-fluid rounded z-depth-1 mx-auto d-block" max-width="400px"%}
+    </div>
+</div>
+
 - [Mondelez](https://www.mondelezinternational.com/) - Mondelez was interested in better
   understanding the cocao bean fermentation process. We developed a mathematical model
   based on homogenisation by the method of multiple scales.

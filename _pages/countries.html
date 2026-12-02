@@ -1,0 +1,39 @@
+---
+layout: page
+title: Countries Visited
+permalink: /countries/
+---
+
+<link rel="stylesheet" href="{{ '/assets/visited_places/map.css' | relative_url }}" />
+
+<div class="visited-places">
+  <dl class="visited-places-totals">
+    <div>
+      <dt>Countries visited</dt>
+      <dd id="country-count">...</dd>
+    </div>
+    <div>
+      <dt>Universities visited</dt>
+      <dd id="university-count">...</dd>
+    </div>
+  </dl>
+
+  <div class="visited-places-toolbar">
+    <div class="visited-places-legend" aria-label="Map legend">
+      <span><span class="visited-places-swatch visited-places-country" aria-hidden="true"></span>Visited country</span>
+      <span><span class="visited-places-swatch visited-places-university" aria-hidden="true"></span>University</span>
+    </div>
+    <button id="reset-map" class="visited-places-reset" type="button">Reset view</button>
+  </div>
+
+  <div id="visited-map" aria-describedby="map-instructions"></div>
+  <p id="map-instructions" class="visited-places-instructions">Scroll or pinch to zoom, drag to pan, and hover for names.</p>
+  <noscript><p>Enable JavaScript to view the interactive map and visit totals.</p></noscript>
+</div>
+
+<script src="{{ '/assets/visited_places/d3/d3.v3.min.js' | relative_url }}"></script>
+<script src="{{ '/assets/visited_places/d3/topojson.v1.min.js' | relative_url }}"></script>
+<script src="{{ '/assets/visited_places/datamaps/datamaps.world.min.js' | relative_url }}"></script>
+<script src="{{ '/assets/visited_places/countries.js' | relative_url }}"></script>
+<script src="{{ '/assets/visited_places/cities.js' | relative_url }}"></script>
+<script src="{{ '/assets/visited_places/map.js' | relative_url }}"></script>

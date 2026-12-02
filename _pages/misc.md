@@ -8,7 +8,7 @@ children:
   - title: Conferences
     permalink: /conferences
   - title: Countries Visited
-    permalink: /assets/visited_places/index.html
+    permalink: /countries/
   - title: Maths in Industry
     permalink: /industry
   - title: Open Source

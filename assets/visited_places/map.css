@@ -1,0 +1,130 @@
+.visited-places-totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 3rem;
+  margin: 1.5rem 0;
+}
+
+.visited-places-totals dt {
+  color: var(--global-text-color-light);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.visited-places-totals dd {
+  margin: 0;
+  color: var(--global-theme-color);
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.visited-places-toolbar,
+.visited-places-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+}
+
+.visited-places-toolbar {
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.visited-places-legend {
+  font-size: 0.875rem;
+}
+
+.visited-places-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.visited-places-swatch {
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.visited-places-country {
+  background: var(--global-theme-color);
+  border-radius: 2px;
+}
+
+.visited-places-university {
+  background: var(--global-text-color);
+  border-radius: 50%;
+}
+
+.visited-places-reset {
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 4px;
+  background: var(--global-bg-color);
+  color: var(--global-text-color);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.visited-places-reset:hover {
+  border-color: var(--global-theme-color);
+  color: var(--global-theme-color);
+}
+
+.visited-places-reset:focus-visible {
+  outline: 2px solid var(--global-theme-color);
+  outline-offset: 2px;
+}
+
+#visited-map {
+  position: relative;
+  width: 100%;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 4px;
+  background: var(--global-code-bg-color);
+}
+
+#visited-map svg {
+  display: block;
+  border-radius: inherit;
+}
+
+#visited-map .city {
+  fill: var(--global-text-color);
+  stroke: var(--global-bg-color);
+  stroke-width: 1.5px;
+}
+
+#visited-map .city:hover {
+  stroke: var(--global-text-color);
+  stroke-width: 2px;
+}
+
+.visited-places .hoverinfo {
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 4px;
+  background: var(--global-bg-color);
+  color: var(--global-text-color);
+  box-shadow: none;
+  font-family: inherit;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  pointer-events: none;
+}
+
+.visited-places-tooltip {
+  display: none;
+  position: absolute;
+  z-index: 1000;
+  max-width: calc(100% - 1rem);
+  overflow-wrap: break-word;
+}
+
+.visited-places-instructions {
+  margin-top: 0.75rem;
+  color: var(--global-text-color-light);
+  font-size: 0.875rem;
+}

@@ -1,2 +1,6 @@
 linkedin.com
 reddit.com
+# Oxford's homepage requires a Cloudflare browser challenge.
+^https://www\.ox\.ac\.uk/$
+# Bristol's unit catalogue redirects to university sign-in.
+^https://www\.bris\.ac\.uk/unit-programme-catalogue/UnitDetails\.jsa\?

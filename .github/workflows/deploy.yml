@@ -79,6 +79,10 @@ jobs:
         with:
           python-version: "3.13"
           cache: "pip" # caching pip dependencies
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
       - name: Update _config.yml ⚙️
         uses: fjogeleit/yaml-update-action@main
         with:

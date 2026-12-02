@@ -121,19 +121,26 @@ Note that libraries tend to be deprecated and support for them dropped as they a
 
 ### How can I update Academicons version on the template
 
-To update the Academicons version, you need to download the latest release from the [Academicons website](https://jpswalsh.github.io/academicons/). After downloading, extract the zip file and copy the files `academicons.ttf` and `academicons.woff` from the `fonts/` directory to `assets/fonts/` and the file `academicons.min.css` from the `css/` directory to `assets/css/`.
+In v1.2, `al_icons` loads Academicons using
+`third_party_libraries.academicons` in `_config.yml`. Update the version, CDN URL,
+and integrity hash together. Do not copy old icon assets into the site.
 
 ---
 
 ### How can I update Font Awesome version on the template
 
-To update the Font Awesome version, you need to download the latest release "for the web" from the [Font Awesome website](https://fontawesome.com/download). After downloading, extract the zip file and copy the `scss/` directory content to `_sass/font-awesome/` and the `webfonts/` content to `assets/webfonts/`.
+In v1.2, `al_icons` loads Font Awesome using
+`third_party_libraries.fontawesome` in `_config.yml`. Update the version, CDN URL,
+and integrity hash together instead of restoring the old Sass and webfont files.
 
 ---
 
 ### How can I update Tabler Icons version on the template
 
-To update the Tabler Icons version, you need to download the latest release from the [Tabler Icons website](https://tabler.io/icons). After downloading, extract the zip file and copy the files `tabler-icons-filled.scss`, `tabler-icons-outline.scss`, and `tabler-icons.scss` from the `webfont/` directory to `_sass/tabler-icons/`, and all the files from `webfont/fonts/` to `assets/fonts/`.
+Tabler Icons are not bundled by the v1.2 starter. If adding a site-specific icon
+library, use an intentional local override and review it with the
+[override audit](INSTALL.md#upgrading-from-a-previous-version); do not restore
+the pre-v1 theme's bundled `_sass/tabler-icons/` directory.
 
 ---
 

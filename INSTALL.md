@@ -204,17 +204,43 @@ In its default configuration, al-folio will copy the top-level `README.md` to th
 
 ## Upgrading from a previous version
 
-If you installed **al-folio** as described above, you can manually update your code by following the steps below:
+This site has been migrated from pre-v1 al-folio to **v1.2**, following the
+[upstream migration guide](https://github.com/alshedivat/al-folio/blob/main/docs/INSTALL.md#upgrading-from-a-previous-version).
+The runtime now comes from `theme: al_folio_core` and the bundled `al_*` plugins,
+not local copies of the old layouts, includes, scripts, or Sass.
+
+For subsequent upgrades, first update the exact gem pins in `Gemfile` using the
+target release's dependency versions. `bundle update` alone does not change exact
+pins. Keep the corresponding plugin entries and `al_folio` configuration in
+`_config.yml`.
 
 ```bash
-# Assuming the current directory is <your-repo-name>
-$ git remote add upstream https://github.com/alshedivat/al-folio.git
-$ git fetch upstream
-$ git rebase v0.14.0
+bundle update
+bundle exec al-folio upgrade audit
+bundle exec al-folio upgrade apply --safe
+bundle exec al-folio upgrade overrides audit
+bundle exec al-folio upgrade report
+JEKYLL_ENV=production bundle exec jekyll build
 ```
 
-If you have extensively customized a previous version, it might be trickier to upgrade.
-You can still follow the steps above, but `git rebase` may result in merge conflicts that must be resolved.
-See [git rebase manual](https://help.github.com/en/github/using-git/about-git-rebase) and how to [resolve conflicts](https://help.github.com/en/github/using-git/resolving-merge-conflicts-after-a-git-rebase) for more information.
-If rebasing is too complicated, we recommend re-installing the new version of the theme from scratch and port over your content and changes from the previous version manually. You can use tools like [meld](https://meldmerge.org/)
-or [winmerge](https://winmerge.org/) to help in this process.
+Review all blocking findings in `al-folio-upgrade-report.md` and check the about,
+publications, notes, industry, and open-source pages before deploying. The report
+is generated locally and excluded from the published site. The audit currently
+mistakes the mathematical `$(x,y)$` notation in the Goursat notes for jQuery; those
+two non-blocking findings do not indicate JavaScript usage.
+
+Review the Nunito stylesheet override after theme updates:
+
+```bash
+bundle exec al-folio upgrade overrides diff assets/css/main.scss
+# After reviewing and updating the override:
+bundle exec al-folio upgrade overrides accept assets/css/main.scss
+```
+
+Commit `Gemfile.lock` and `.al-folio-overrides.yml` alongside dependency and
+override changes. No starter-local Tailwind or npm style build is required.
+
+Existing Bootstrap-marked content is supported by
+`al_folio.compat.bootstrap.enabled: true`. Keep `al_folio_bootstrap_compat` in both
+`Gemfile` and `_config.yml` until that content is migrated. Compatibility is
+supported through v1.2, deprecated in v1.3, and removed in v2.0.

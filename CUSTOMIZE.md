@@ -6,6 +6,11 @@ Here we will give you some tips on how to customize the website. One important t
 
 The project is structured as follows, focusing on the main components that you will need to modify:
 
+In v1.2, default layouts, includes, scripts, and Sass are supplied by the theme
+and plugin gems. Paths to those files in the examples below refer to gem-owned
+defaults; create local copies only for intentional site-specific overrides and
+track them with `bundle exec al-folio upgrade overrides audit`.
+
 ```txt
 .
 ├── 📂 assets/: contains the assets that are displayed in the website
@@ -18,21 +23,11 @@ The project is structured as follows, focusing on the main components that you w
 │   ├── 📄 cv.yml: CV in YAML format, used when assets/json/resume.json is not found
 │   ├── 📄 repositories.yml: users and repositories info in YAML format
 │   └── 📄 socials.yml: your social media and contact info in YAML format
-├── 📂 _includes/: contains code parts that are included in the main HTML file
-│   └── 📄 news.liquid: defines the news section layout in the about page
-├── 📂 _layouts/: contains the layouts to choose from in the frontmatter of the Markdown files
 ├── 📂 _news/: the news that will appear in the news section in the about page
 ├── 📂 _pages/: contains the pages of the website
 |   └── 📄 404.md: 404 page (page not found)
 ├── 📂 _posts/: contains the blog posts
-├── 📂 _projects/: contains the projects
-└── 📂 _sass/: contains the SASS files that define the style of the website
-    ├── 📄 _base.scss: base style of the website
-    ├── 📄 _cv.scss: style of the CV page
-    ├── 📄 _distill.scss: style of the Distill articles
-    ├── 📄 _layout.scss: style of the overall layout
-    ├── 📄 _themes.scss: themes colors and a few icons
-    └── 📄 _variables.scss: variables used in the SASS files
+└── 📄 .al-folio-overrides.yml: reviewed local overrides and upstream checksums
 ```
 
 ## Configuration
@@ -259,7 +254,14 @@ Due to the necessary permissions (PAT and others mentioned above), it is recomme
 
 ## Customizing fonts, spacing, and more
 
-You can customize the fonts, spacing, and more by editing [\_sass/\_base.scss](_sass/_base.scss). The easiest way to try in advance the changes is by using [chrome dev tools](https://developer.chrome.com/docs/devtools/css) or [firefox dev tools](https://firefox-source-docs.mozilla.org/devtools-user/). In there you can click in the element and find all the attributes that are set for that element and where are they. For more information on how to use this, check [chrome](https://developer.chrome.com/docs/devtools/css) and [firefox](https://firefox-source-docs.mozilla.org/devtools-user/page_inspector/how_to/examine_and_edit_css/index.html) how-tos, and [this tutorial](https://www.youtube.com/watch?v=l0sgiwJyEu4).
+The site keeps its Nunito font in [assets/css/main.scss](assets/css/main.scss),
+which imports the v1 theme's Sass modules before applying the site-specific body
+font. The Google Fonts URL is configured in `_config.yml`. Do not restore the old
+`_sass/_base.scss`, which would shadow obsolete theme styles.
+
+Use browser developer tools to preview styling changes. After updating an
+intentional override, review it with `bundle exec al-folio upgrade overrides diff`
+and acknowledge it with `bundle exec al-folio upgrade overrides accept`.
 
 ## Scheduled Posts
 

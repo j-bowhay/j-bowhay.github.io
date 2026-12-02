@@ -1,5 +1,77 @@
 .conference-timeline {
+  --event-color: var(--global-theme-color);
+  --school-color: #0f766e;
+  --study-group-color: #a65f00;
+  --developer-color: #52657a;
+
   margin-block-start: 2rem;
+}
+
+html[data-theme="dark"] .conference-timeline {
+  --school-color: #5eead4;
+  --study-group-color: #fbbf24;
+  --developer-color: #b6c6d9;
+}
+
+.conference-timeline [data-event-type="school"] {
+  --event-color: var(--school-color);
+  --marker-radius: 0;
+}
+
+.conference-timeline [data-event-type="study-group"] {
+  --event-color: var(--study-group-color);
+  --marker-radius: 0;
+  --marker-rotation: 45deg;
+}
+
+.conference-timeline [data-event-type="developer"] {
+  --event-color: var(--developer-color);
+}
+
+.conference-timeline__key {
+  margin-block-end: 2rem;
+}
+
+.conference-timeline__key h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.conference-timeline__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+}
+
+.conference-timeline__legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.conference-timeline__marker,
+.conference-timeline__events li::before {
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 2px solid var(--event-color);
+  border-radius: var(--marker-radius, 50%);
+  background: var(--global-bg-color);
+  transform: rotate(var(--marker-rotation, 0deg));
+}
+
+.conference-timeline [data-event-type="developer"] .conference-timeline__marker,
+.conference-timeline__events [data-event-type="developer"]::before {
+  border: 0;
+  border-radius: 0;
+  background: var(--event-color);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
 .conference-timeline__year {
@@ -31,12 +103,6 @@
   position: absolute;
   inset-block-start: 0.4rem;
   inset-inline-start: calc(-1.75rem - 0.4375rem);
-  box-sizing: border-box;
-  width: 0.75rem;
-  height: 0.75rem;
-  border: 2px solid var(--global-theme-color);
-  border-radius: 50%;
-  background: var(--global-bg-color);
   content: "";
 }
 

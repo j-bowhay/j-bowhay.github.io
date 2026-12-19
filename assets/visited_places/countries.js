@@ -23,6 +23,7 @@ COUNTRIES = {
   NOR: { fillKey: "visited" },
   PAN: { fillKey: "visited" },
   POL: { fillKey: "visited" },
+  PRT: { fillKey: "visited" },
   ESP: { fillKey: "visited" },
   USA: { fillKey: "visited" },
 };

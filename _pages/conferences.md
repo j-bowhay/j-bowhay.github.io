@@ -1,10 +1,10 @@
 ---
 layout: page
-permalink: /conferences
+permalink: /conferences/
 title: Conferences
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/conferences.css' | relative_url }}" />
+<link rel="stylesheet" href="../assets/css/conferences.css" />
 
 Mostly for my own record, here is a timeline of the academic conferences and events
 I have attended.
